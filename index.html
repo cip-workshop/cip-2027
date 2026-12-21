@@ -160,22 +160,9 @@
                                         <span class="text-xs font-mono uppercase tracking-wider font-bold text-indigo-700">
                                             Abstract Submission Deadline
                                         </span>
-                                        <button id="edit-date-btn" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 underline underline-offset-2 inline-flex items-center gap-1 cursor-pointer" title="Click to preview or update exact date">
-                                            <i class="fa-solid fa-pen-to-square text-[11px]"></i> Edit Date
-                                        </button>
                                     </div>
                                     <div id="submission-date-display" class="text-lg sm:text-xl font-extrabold text-slate-900">
                                         January 25, 2027
-                                    </div>
-                                    <!-- Inline Date Editor (Hidden by default) -->
-                                    <div id="date-editor-box" class="hidden mt-3 pt-3 border-t border-indigo-200/80">
-                                        <label for="custom-date-input" class="block text-xs font-medium text-slate-700 mb-1">Update Abstract Submission Deadline:</label>
-                                        <div class="flex gap-2">
-                                            <input id="custom-date-input" type="text" value="January 25, 2027 (AoE)" class="flex-1 text-xs font-mono px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                            <button id="save-date-btn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 cursor-pointer">
-                                                Apply
-                                            </button>
-                                        </div>
                                     </div>
                                     <p class="text-xs text-slate-600 mt-1.5">
                                         23:59 Anywhere on Earth (AoE)
@@ -680,39 +667,6 @@
                     // Ignore hash errors
                 }
             });
-
-            // 4. Inline Submission Date Quick-Updater
-            const editDateBtn = document.getElementById('edit-date-btn');
-            const dateEditorBox = document.getElementById('date-editor-box');
-            const customDateInput = document.getElementById('custom-date-input');
-            const saveDateBtn = document.getElementById('save-date-btn');
-            const submissionDateDisplay = document.getElementById('submission-date-display');
-
-            if (editDateBtn && dateEditorBox) {
-                editDateBtn.addEventListener('click', function () {
-                    dateEditorBox.classList.toggle('hidden');
-                    if (!dateEditorBox.classList.contains('hidden') && customDateInput) {
-                        customDateInput.focus();
-                    }
-                });
-            }
-
-            if (saveDateBtn && customDateInput && submissionDateDisplay) {
-                saveDateBtn.addEventListener('click', function () {
-                    const newVal = customDateInput.value.trim();
-                    if (newVal) {
-                        submissionDateDisplay.textContent = newVal;
-                        dateEditorBox.classList.add('hidden');
-                    }
-                });
-
-                customDateInput.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        saveDateBtn.click();
-                    }
-                });
-            }
 
             // 5. Copy CFP Summary to Clipboard (iframe-safe execCommand fallback)
             const copyCfpBtn = document.getElementById('copy-cfp-btn');
